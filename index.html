@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Yosephine 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(135deg, #fdf6e3 0%, #fef9ed 50%, #fdf0d5 100%);
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .page.active { display: flex; }
+
+    .floating-hearts {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0;
+      animation: floatUp 6s ease-in infinite;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-100vh) rotate(20deg); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.88);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(210,160,60,0.15);
+      position: relative;
+      z-index: 1;
+      border: 1.5px solid rgba(240,200,100,0.4);
+    }
+
+    .sparkle { font-size: 2rem; margin-bottom: 0.5rem; display: block; animation: spin 4s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .big-heart {
+      font-size: 4rem;
+      display: block;
+      margin: 0.5rem auto;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: #b8860b;
+      margin: 0.5rem 0;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #a07830;
+      margin: 0.5rem 0 1.5rem;
+      line-height: 1.6;
+    }
+
+    .name-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9d976, #f39c12);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin: 0.5rem 0 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .message-box {
+      background: rgba(253,246,220,0.7);
+      border: 1.5px dashed rgba(210,160,60,0.4);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.97rem;
+      color: #7a5a20;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 1rem 0 1.5rem;
+    }
+    .reason-pill {
+      background: rgba(249,217,118,0.35);
+      border: 1px solid rgba(210,160,60,0.35);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.85rem;
+      color: #8a6a10;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f9d976, #e8a715);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(230,170,20,0.3);
+      letter-spacing: 0.3px;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(230,170,20,0.4); }
+    .btn:active { transform: scale(0.97); }
+
+    .deco-stars {
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 1.4rem; letter-spacing: 4px;
+    }
+
+    .confetti-burst {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: bounce 0.6s ease-out both;
+    }
+    @keyframes bounce {
+      0%   { transform: scale(0.3); opacity: 0; }
+      60%  { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      color: #7a5a20;
+      margin: 0.5rem 0 1.5rem;
+      font-weight: 600;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #a8e063, #56ab2f);
+      box-shadow: 0 4px 16px rgba(80,180,40,0.3);
+      margin: 0.3rem;
+      font-size: 1.1rem;
+      padding: 0.8rem 2.2rem;
+    }
+    .btn-no {
+      background: linear-gradient(135deg, #f7c59f, #e07b50);
+      box-shadow: 0 4px 16px rgba(220,100,60,0.2);
+      margin: 0.3rem;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .final-msg {
+      font-size: 1rem;
+      color: #7a5a20;
+      line-height: 1.7;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<!-- Page 1: Intro -->
+<div class="page active" id="page1">
+  <div class="card">
+    <div class="deco-stars">✨ ✨ ✨</div>
+    <span class="sparkle">🌻</span>
+    <div class="name-tag">Yosephine Freta Anggita Sianturi</div>
+    <h1>Hey, you 💛</h1>
+    <p class="subtitle">There's something I've been wanting to tell you for a while now… and today, I finally found the courage.</p>
+    <button class="btn" onclick="goTo('page2')">Tell me more 🌸</button>
+  </div>
+</div>
+
+<!-- Page 2: The Message -->
+<div class="page" id="page2">
+  <div class="card">
+    <div class="deco-stars">💛 🌼 💛</div>
+    <span class="big-heart">💌</span>
+    <h1>From my heart</h1>
+    <div class="message-box">
+      <p>Hey Yosephine,</p><br>
+      <p>I don't know exactly when it happened — maybe it was your laugh, or the way your eyes light up when you talk about something you love. But somewhere along the way, I started looking forward to every little moment I got to spend near you.</p><br>
+      <p>You're not just beautiful — you're warm, genuine, and the kind of person who makes the world feel a little brighter just by being in it. 🌻</p><br>
+      <p>I like you, Yosephine. More than I've ever liked anyone. And I just had to tell you.</p>
+    </div>
+    <button class="btn" onclick="goTo('page3')">There's more… 🌼</button>
+  </div>
+</div>
+
+<!-- Page 3: Reasons -->
+<div class="page" id="page3">
+  <div class="card">
+    <div class="deco-stars">🌸 ✨ 🌸</div>
+    <span class="sparkle">🌟</span>
+    <h1>Things I love<br>about you</h1>
+    <p class="subtitle">Just a few of the many little things that made me fall for you…</p>
+    <div class="reasons">
+      <span class="reason-pill">💛 Your warm smile</span>
+      <span class="reason-pill">🌻 Your kind heart</span>
+      <span class="reason-pill">✨ Your genuine laugh</span>
+      <span class="reason-pill">🌼 How you make others feel seen</span>
+      <span class="reason-pill">💌 The way you care deeply</span>
+      <span class="reason-pill">🌟 Your beautiful name</span>
+      <span class="reason-pill">🍂 How you light up a room</span>
+      <span class="reason-pill">🌸 Simply being you</span>
+    </div>
+    <button class="btn" onclick="goTo('page4')">Okay but… the big question 👀</button>
+  </div>
+</div>
+
+<!-- Page 4: The Question -->
+<div class="page" id="page4">
+  <div class="card">
+    <div class="deco-stars">💛 💛 💛</div>
+    <span class="big-heart">🥺</span>
+    <h1>So… Yosephine</h1>
+    <p class="question-text">Would you give me the chance to make you smile every day? 🌻</p>
+    <div>
+      <button class="btn btn-yes" onclick="goTo('page5yes')">Yes! 💛</button>
+      <button class="btn btn-no" id="noBtn" onclick="moveNoBtn()">Maybe not 🙈</button>
+    </div>
+    <p style="font-size:0.78rem; color:#b8a070; margin-top:1rem;">( The "no" button might be a little shy 😅 )</p>
+  </div>
+</div>
+
+<!-- Page 5 YES -->
+<div class="page" id="page5yes">
+  <div class="card">
+    <div class="deco-stars">🎉 🌟 🎉</div>
+    <span class="confetti-burst">🥳</span>
+    <h1>You said YES!!! 💛</h1>
+    <p class="final-msg">
+      You just made someone the happiest person in the world right now. 🌻<br><br>
+      Thank you for giving this a chance, Yosephine. I promise to cherish every moment with you and do my best to make you smile every single day. 💌<br><br>
+      Here's to us. 🌼✨
+    </p>
+    <button class="btn" onclick="launchHearts()">🎊 Celebrate!</button>
+  </div>
+</div>
+
+<!-- Page 5 NO -->
+<div class="page" id="page5no">
+  <div class="card">
+    <div class="deco-stars">🌸 🌸 🌸</div>
+    <span class="big-heart">🥺</span>
+    <h1>That's okay… 💛</h1>
+    <p class="final-msg">
+      Thank you for being honest. No matter what, knowing you has already been a gift. 🌻<br><br>
+      I'll always wish you nothing but happiness, Yosephine. You deserve the absolute world. 🌼
+    </p>
+  </div>
+</div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'page5yes') launchHearts();
+  }
+
+  let noMoves = 0;
+  function moveNoBtn() {
+    noMoves++;
+    if (noMoves >= 5) { goTo('page5no'); return; }
+    const btn = document.getElementById('noBtn');
+    const card = btn.closest('.card');
+    const maxX = card.offsetWidth - btn.offsetWidth - 40;
+    const rx = Math.floor(Math.random() * maxX) - maxX / 2;
+    const ry = Math.floor(Math.random() * 60) - 30;
+    btn.style.transform = `translate(${rx}px, ${ry}px)`;
+  }
+
+  function createHeart() {
+    const c = document.getElementById('heartsContainer');
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    const emojis = ['💛','🌻','🌼','✨','🌸','💌','🌟'];
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDelay = Math.random() * 4 + 's';
+    h.style.animationDuration = (4 + Math.random() * 4) + 's';
+    h.style.fontSize = (14 + Math.random() * 14) + 'px';
+    c.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }
+
+  function launchHearts() {
+    for (let i = 0; i < 20; i++) setTimeout(createHeart, i * 100);
+  }
+
+  setInterval(createHeart, 1200);
+  createHeart(); createHeart(); createHeart();
+</script>
+</body>
+</html>
